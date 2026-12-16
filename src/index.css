@@ -1,0 +1,74 @@
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/noto-music/400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink: 0 0 0;
+    --paper: 255 255 255;
+    --mute: 107 107 107;
+  }
+  .dark {
+    --ink: 255 255 255;
+    --paper: 0 0 0;
+    --mute: 185 185 185;
+    color-scheme: dark;
+  }
+  /* Blocos escuros viram cinza no modo escuro, para não virarem brancos. */
+  .dark .bg-black {
+    background-color: rgb(255 255 255 / 0.16);
+    backdrop-filter: blur(8px);
+  }
+  .dark .bg-white {
+    background-color: rgb(255 255 255 / 0.05);
+  }
+  /* Pauta e logo são desenhados em preto: invertem para aparecer no fundo escuro. */
+  .dark .staff,
+  .dark .logo {
+    filter: invert(1) !important;
+  }
+  /* Tabela de atalhos: no escuro fica cinza sólido com borda branca e texto branco. */
+  .dark .atalhos {
+    background-color: #262626;
+    backdrop-filter: none;
+    outline: 1.5px solid #fff;
+    color: #fff;
+  }
+  html {
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-black antialiased;
+    margin: 0;
+    min-height: 100vh;
+    overscroll-behavior-y: none;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--ink));
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Eixos opcionais da Fraunces usados no protótipo. */
+  .wonk {
+    font-variation-settings: 'SOFT' 0, 'WONK' 1;
+  }
+  .eyebrow {
+    @apply font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-mute;
+  }
+}

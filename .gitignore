@@ -1,0 +1,13 @@
+node_modules
+dist
+dev-dist
+playwright-report
+test-results
+*.local
+.DS_Store
+# áudio bruto baixado do Iowa (.aif); os .mp3/.ogg em public/audio/ são versionados
+audio-src
+CLAUDE.md
+# documentação local; só a logo do README vai para o repositório
+docs/*
+!docs/logo.png
