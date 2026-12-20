@@ -21,6 +21,7 @@
   <img alt="npm" src="https://img.shields.io/badge/npm-scripts-CB3837?logo=npm&logoColor=white" />
 </p>
 
+## Objetivo
 App web (PWA, instalável no celular) para alunos iniciantes de **tuba em Si♭ 3/4** praticarem, leitura de notas e dedilhado. O aluno vê a nota na pauta (clave de fá, som real) e responde abaixando os **pistos**
 
 ## Como rodar
